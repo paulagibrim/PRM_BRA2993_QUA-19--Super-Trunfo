@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ card.nome }} - Trunfo de Memes</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <h1>{{ card.nome }}</h1>
+
+    <div class="carta {{ card.raridade }}">
+        <img src="/static/images/{{ card.img }}" alt="{{ card.nome }}">
+        <p class="raridade">
+            {% if card.raridade == "lendaria" %}
+            Lendária
+            {% elif card.raridade == "rara" %}
+            Rara
+            {% elif card.raridade == "epica" %}
+            Épica
+            {% else %}
+            Comum
+            {% endif %}
+        </p>
+        <ul class="atributos">
+            <li>Viralidade: {{ card.viralidade }}</li>
+            <li>Zoeira: {{ card.zoeira }}</li>
+            <li>Nostalgia: {{ card.nostalgia }}</li>
+        </ul>
+        <p>Poder total: <b>{{ card.poder_total() }}</b></p>
+        <a class="botao" href="/duelo/{{ card.id }}">Duelar com ela</a>
+    </div>
+
+    <a href="/">Voltar para a coleção</a>
+</body>
+</html>

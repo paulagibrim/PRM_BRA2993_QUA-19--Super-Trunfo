@@ -11,50 +11,56 @@
         <h1>Trunfo de Memes</h1>
         <p>
             <a class="botao" href="/pacotinho">Abrir pacotinho</a>
-            <a href="/regras">Ver as regras do jogo</a>
-            <a href="{{ url_for('criar') }}">Criar uma nova carta</a>
+            <a class="botao" href="/regras">Ver as regras do jogo</a>
+            <a class="botao" href="{{ url_for('criar') }}">Criar uma nova carta</a>
         </p>
         <p class="subtitulo">
             Minha coleção de cartas de memes. Passe o mouse sobre uma carta!
         </p>
 
+        <form class="filtro" action="/" method="get">
+            <label for="raridade">Mostrar:</label>
+            <select name="raridade" id="raridade">
+                <option value="todas">Todas</option>
+                <option value="comum">Comum</option>
+                <option value="rara">Rara</option>
+                <option value="epica">Épica</option>
+                <option value="lendaria">Lendária</option>
+            </select>
+            <button type="submit">Filtrar</button>
+        </form>
+
         <!-- A carta vai aqui -->
         <div class="colecao">
-            <div class="carta comum">
-                <h2>Para nossa alegria</h2>
-                <img src="/static/images/para nossa alegria.png"
-                
-                    alt="Imagem retirada de https://www.myinstants.com/pt/instant/para-nossa-alegria/"
-
+            {% for card in cards %}
+            {% if filtro == "todas" or card.raridade == filtro %}
+                <div class="carta {{ card.raridade }}">
+                    <h2><a href="/carta/{{ card.id }}">{{ card.nome }}</a></h2>
+                    <img src="/static/images/{{ card.img }}"
+                    alt="{{ card.nome }}{% if card.fonte() %} (imagem retirada de {{ card.fonte() }}){% endif %}"
                     width="250">
 
-                <p class="raridade">Comum</p>
+                    <p class="raridade">
+                    {% if card.raridade == "lendaria" %}
+                        Lendária
+                    {% elif card.raridade == "rara" %}
+                        Rara
+                    {% elif card.raridade == "epica" %}
+                        Épica
+                    {% else %}
+                        Comum
+                    {% endif %}
+                    </p>
 
-                <ul class="atributos">
-                    <li>Viralidade: 80</li>
-                    <li>Zoeira: 70</li>
-                    <li>Nostalgia: 90</li>
-                </ul>
-                <a class="botao" href="/duelo/alegria">Duelar</a>
-            </div>
-
-            <div class="carta lendaria">
-                <h2>Serjão Berranteiro</h2>
-                <img src="/static/images/serjao berranteiro.jpeg"
-                
-                    alt="Imagem retirada de https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbeQzHqdtgtMsXvss-CDQRMcGMcfGHDS_MP9k2xPXbJtxB39pnGPhTBYA&s=10"
-
-                    width="250">
-
-                <p class="raridade">Lendária</p>
-
-                <ul class="atributos">
-                    <li>Viralidade: 95</li>
-                    <li>Zoeira: 85</li>
-                    <li>Nostalgia: 60</li>
-                </ul>
-                <a class="botao" href="/duelo/serjao">Duelar</a>
-            </div>
+                    <ul class="atributos">
+                        <li>Viralidade: {{ card.viralidade }}</li>
+                        <li>Zoeira: {{ card.zoeira }}</li>
+                        <li>Nostalgia: {{ card.nostalgia }}</li>
+                    </ul>
+                    <a class="botao" href="/duelo/{{ card.id }}">Duelar</a>
+                </div>
+            {% endif %}
+            {% endfor %}
         </div>
 
 

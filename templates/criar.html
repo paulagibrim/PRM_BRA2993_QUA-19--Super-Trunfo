@@ -12,17 +12,19 @@
         <label for="nome">Nome da carta</label>
         <input type="text" name="nome" id="nome" placeholder="Ex.: Serjão Berranteiro" required>
 
-        <!-- As opções são os arquivos que estão em static/images -->
+        <!-- Uma opção para cada imagem das cartas (unique = sem repetir) -->
         <label for="imagem">Imagem</label>
         <select name="imagem" id="imagem">
-            <option value="serjao berranteiro.jpeg">Serjão Berranteiro</option>
-            <option value="para nossa alegria.png">Para nossa alegria</option>
+            {% for card in cards|unique(attribute='img') %}
+            <option value="{{ card.img }}">{{ card.nome }}</option>
+            {% endfor %}
         </select>
 
         <label for="raridade">Raridade</label>
         <select name="raridade" id="raridade">
             <option value="comum">Comum</option>
             <option value="rara">Rara</option>
+            <option value="epica">Épica</option>
             <option value="lendaria">Lendária</option>
         </select>
 
