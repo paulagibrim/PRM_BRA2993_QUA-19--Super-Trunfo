@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar conta - Trunfo de Memes</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <h1>Trunfo de Memes</h1>
+    <h2>Criar conta</h2>
+
+    <form class="formulario" action="/registro" method="post">
+        <label for="usuario">Usuário</label>
+        <input type="text" name="usuario" id="usuario" placeholder="seu nome de jogador" required>
+
+        <label for="password">Senha</label>
+        <input type="password" name="password" id="password" required>
+
+        <button type="submit">Criar conta</button>
+    </form>
+
+    <p>Já tem conta? <a href="/login">Entrar</a></p>
+</body>
+</html>

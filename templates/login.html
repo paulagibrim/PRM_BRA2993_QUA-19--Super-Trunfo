@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Entrar - Trunfo de Memes</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <h1>Trunfo de Memes</h1>
+    <h2>Entrar</h2>
+
+    <form class="formulario" action="/login" method="post">
+        <label for="usuario">Usuário</label>
+        <input type="text" name="usuario" id="usuario" placeholder="seu nome de jogador" required>
+
+        <label for="password">Senha</label>
+        <input type="password" name="password" id="password" required>
+
+        <button type="submit">Entrar</button>
+    </form>
+
+    <p class="erro">{{ erro }}</p>
+    <p>Ainda não tem conta? <a href="/registro">Crie a sua e ganhe o pacote inicial!</a></p>
+</body>
+</html>
