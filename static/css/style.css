@@ -1,136 +1,354 @@
+/* ===== Cores do Trunfo: mude aqui e o site inteiro muda ===== */
+:root {
+    --fundo: #1b1d3a;
+    --painel: #262a52;
+    --painel-claro: #31366a;
+    --texto: #f4efe6;
+    --texto-suave: #bfc3e0;
+    --verde: #7cff6b;
+    --laranja: #ff8a3d;
+    --azul-link: #7fe3d4;
+    --cinza: #8f95bd;
+    --comum: #9a9a9a;
+    --rara: #4fa3ff;
+    --epica: #b06bff;
+    --lendaria: #ffd66b;
+    --erro: #ff6b6b;
+}
+
+/* ===== Página ===== */
+* {
+    box-sizing: border-box;          /* padding não aumenta o tamanho das caixas */
+}
+
 body {
     font-family: Arial, sans-serif;
-    background-color: #1b1d3a;      
-    color: #f4efe6;                 
-    padding: 20px 40px;
+    background-color: var(--fundo);
+    background-image: radial-gradient(circle at top, #2a2e63 0%, var(--fundo) 60%);
+    background-attachment: fixed;
+    color: var(--texto);
+    line-height: 1.5;
+    max-width: 1100px;               /* não espalha demais em telas grandes */
+    margin: 0 auto;
+    padding: 24px 40px 60px;
 }
 
 h1 {
-    color: #7cff6b;               
+    color: var(--verde);
     font-size: 48px;
     font-family: Georgia, serif;
+    margin: 0 0 12px;
+    text-shadow: 0 0 18px rgba(124, 255, 107, 0.35);
+}
+
+h2 {
+    color: var(--texto);
 }
 
 .subtitulo {
-    color: #bfc3e0;
+    color: var(--texto-suave);
     font-size: 18px;
 }
 
+a {
+    color: var(--azul-link);
+}
+
+a:hover {
+    color: var(--verde);
+}
+
+/* ===== Botões: links com class="botao" e todos os <button> ===== */
+.botao,
+button {
+    display: inline-block;
+    background-color: var(--laranja);
+    color: var(--fundo);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px 18px;
+    margin: 4px 4px 4px 0;
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #c45e1c;      /* a "sombra dura" parece um botão de jogo */
+    transition: transform 0.1s, box-shadow 0.1s, background-color 0.2s;
+}
+
+.botao:hover,
+button:hover {
+    background-color: #ffa063;
+    color: var(--fundo);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #c45e1c;
+}
+
+.botao:active,
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #c45e1c;
+}
+
+/* ===== Formulários: login, cadastro, criar carta ===== */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 420px;
+    background-color: var(--painel);
+    border: 2px solid var(--painel-claro);
+    border-radius: 18px;
+    padding: 24px;
+    margin: 16px 0 24px;
+}
+
+.formulario label {
+    font-weight: bold;
+    color: var(--texto-suave);
+    margin-top: 8px;
+}
+
+.formulario button {
+    margin-top: 18px;
+    align-self: flex-start;
+}
+
+input,
+select {
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--texto);
+    background-color: var(--fundo);
+    border: 2px solid var(--cinza);
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(124, 255, 107, 0.25);
+}
+
+input::placeholder {
+    color: #7d82a8;
+}
+
+.erro {
+    color: var(--erro);
+    font-weight: bold;
+}
+
+/* Filtro da coleção: tudo numa linha */
+.filtro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.filtro label {
+    font-weight: bold;
+    color: var(--texto-suave);
+}
+
+.filtro button {
+    margin: 0;
+}
+
+/* ===== Coleção: as cartas lado a lado ===== */
 .colecao {
     display: flex;
     flex-wrap: wrap;
     gap: 24px;
+    margin: 20px 0 28px;
 }
 
-
+/* ===== Carta ===== */
 .carta {
     width: 240px;
-    background-color: #262a52;
-    border: 5px solid #8f95bd;
+    background-color: var(--painel);
+    border: 5px solid var(--cinza);
     border-radius: 18px;
     padding: 16px;
     text-align: center;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
-.carta img{
+.carta img {
     width: 100%;
     height: 170px;
+    object-fit: cover;               /* corta a imagem sem esticar */
     border-radius: 12px;
 }
 
 .carta h2 {
-    color: #ff8a3d;
+    color: var(--laranja);
     font-size: 22px;
+    margin: 8px 0;
 }
 
+.carta h2 a {
+    color: inherit;                  /* o nome continua laranja mesmo sendo link */
+    text-decoration: none;
+}
+
+.carta h2 a:hover {
+    text-decoration: underline;
+}
+
+/* A raridade vira uma etiqueta */
 .raridade {
     display: inline-block;
-    background-color: #8f95bd;
-    color: #1b1d3a;
+    background-color: var(--cinza);
+    color: var(--fundo);
     font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
     padding: 4px 14px;
     border-radius: 20px;
 }
 
-.atributos{
+/* Atributos: sem bolinhas, com contorno */
+.atributos {
     list-style: none;
     padding: 0;
+    text-align: left;
 }
 
 .atributos li {
-    border: 2px solid #8f95bd;     
+    border: 2px solid var(--painel-claro);
+    background-color: rgba(0, 0, 0, 0.15);
     border-radius: 8px;
     padding: 6px 10px;
     margin-top: 6px;
     font-size: 15px;
 }
 
+/* ===== Raridades: a segunda classe muda a cor ===== */
+.comum { border-color: var(--comum); }
+.comum .raridade { background-color: var(--comum); }
 
-.rara { border-color: #4fa3ff; }
-.rara .raridade { background-color: #4fa3ff; }
+.rara { border-color: var(--rara); }
+.rara .raridade { background-color: var(--rara); }
 
-.epica { border-color: #b06bff; }
-.epica .raridade { background-color: #b06bff; }
+.epica { border-color: var(--epica); }
+.epica .raridade { background-color: var(--epica); }
 
-.lendaria { border-color: #ffd66b; }
-.lendaria .raridade { background-color: #ffd66b; }
+.lendaria { border-color: var(--lendaria); }
+.lendaria .raridade { background-color: var(--lendaria); }
 
-.comum { border-color: gray; }
-.comum .raridade {background-color: gray; }
+/* As raras brilham na cor da raridade */
+.rara { box-shadow: 0 0 18px rgba(79, 163, 255, 0.35); }
+.epica { box-shadow: 0 0 22px rgba(176, 107, 255, 0.45); }
+.lendaria { box-shadow: 0 0 28px rgba(255, 214, 107, 0.5); }
 
+/* ===== Animação: a carta brilha com o mouse ===== */
 .carta:hover {
     animation: brilhar 1s infinite;
 }
 
-
 @keyframes brilhar {
     0%   { transform: scale(1) rotate(0deg); }
-    50%  { transform: scale(1.02) rotate(-2deg); }
+    50%  { transform: scale(1.03) rotate(-2deg); }
     100% { transform: scale(1) rotate(0deg); }
 }
 
+/* Quem pediu ao computador "menos movimento" não vê a animação */
+@media (prefers-reduced-motion: reduce) {
+    .carta:hover { animation: none; }
+}
 
+/* ===== Duelo: escolher o atributo ===== */
+.escolhas {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.escolhas li a {
+    display: inline-block;
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--texto);
+    text-decoration: none;
+    background-color: var(--painel);
+    border: 3px solid var(--azul-link);
+    border-radius: 14px;
+    padding: 12px 22px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.escolhas li a:hover {
+    background-color: var(--azul-link);
+    color: var(--fundo);
+    transform: translateY(-2px);
+}
+
+/* ===== Resultado do duelo ===== */
+.valor {
+    font-size: 40px;
+    font-weight: bold;
+    color: var(--lendaria);
+    margin: 8px 0 0;
+}
+
+/* ===== Regras ===== */
+ol {
+    background-color: var(--painel);
+    border-radius: 18px;
+    padding: 20px 20px 20px 44px;
+    max-width: 560px;
+    font-size: 18px;
+}
+
+ol li {
+    margin: 8px 0;
+}
+
+/* ===== Vídeo (widget da aula 2) ===== */
 .video {
     max-width: 560px;
     margin-top: 40px;
-    background-color: #262a52;
+    background-color: var(--painel);
     border-radius: 18px;
     padding: 20px;
 }
 
 .video h2 {
-    color: #7cff6b;
+    color: var(--verde);
     font-size: 22px;
 }
 
 .video iframe {
     width: 100%;
-    aspect-ratio: 16 / 9;           
+    aspect-ratio: 16 / 9;
     border: none;
     border-radius: 12px;
 }
 
-a {
-    color: #7fe3d4;
-}
+/* ===== Celular: telas estreitas ===== */
+@media (max-width: 600px) {
+    body {
+        padding: 16px 16px 40px;
+    }
 
-.botao {
-    display: inline-block;
-    background-color: #ff8a3d;
-    color: #1b1d3a;
-    font-weight: bold;
-    padding: 8px 16px;
-    border-radius: 8px;
-    text-decoration: none;
-}
+    h1 {
+        font-size: 34px;
+    }
 
-.escolhas li {
-    margin: 10px 0;
-    font-size: 22px;
-}
+    .colecao {
+        justify-content: center;
+    }
 
-.valor {
-    font-size: 36px;
-    font-weight: bold;
-    color: #ffd66b;
+    .formulario {
+        padding: 18px;
+    }
 }
